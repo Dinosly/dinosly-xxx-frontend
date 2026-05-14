@@ -1,0 +1,46 @@
+// 1. 自定义 Element Plus 主题变量（使其与 Tailwind 颜色对齐）
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': #3b82f6,
+    ),
+    'success': (
+      'base': #10b981,
+    ),
+    'warning': (
+      'base': #f59e0b,
+    ),
+    'danger': (
+      'base': #ef4444,
+    ),
+    'info': (
+      'base': #6b7280,
+    ),
+  )
+);
+
+// 2. 引入 Element Plus 完整样式（@use 替代已弃用的 @import）
+@use 'element-plus/theme-chalk/src/index.scss' as *;
+
+// 3. 手动补充轻量级基础样式（仅影响非组件区域）
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  // 滚动条美化（可选）
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+}

@@ -1,0 +1,12 @@
+// 与 Tailwind 主题同步
+$primary-color: #3b82f6;
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+
+// 可在此定义全局 mixin，例如
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
